@@ -268,10 +268,27 @@ h3.group {
   text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
   scroll-margin-top: 4.5rem;
 }
-h4.sub { margin: 1rem 0 0; font-size: 1rem; font-weight: 700; }
-h4.sub + .list { margin-top: .35rem; }
-.list .meta { color: var(--muted); }
-.list .outcome { color: var(--faint); font-style: italic; }
+
+/* ---------- news ---------- */
+.news { list-style: none; margin: 1rem 0 0; padding: 0; }
+.news li {
+  display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem;
+  padding: .55rem 0; border-bottom: 1px solid var(--rule);
+}
+.news li:last-child { border-bottom: none; }
+.news .when { color: var(--accent); font-weight: 700; font-size: .92rem; padding-top: .1rem; white-space: nowrap; }
+
+/* ---------- people & courses (teaching & supervision) ---------- */
+.people { margin-top: .4rem; }
+.person { padding: .7rem 0; border-bottom: 1px solid var(--rule); }
+.person:last-child { border-bottom: none; }
+.person-head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.person-name { font-weight: 700; }
+.person-dates { color: var(--faint); font-size: .9rem; white-space: nowrap; }
+.person-topic { margin: .15rem 0 0; color: var(--muted); font-size: .96rem; }
+.person-topic .placeholder { font-style: italic; color: var(--faint); }
+.person-meta { margin: .1rem 0 0; color: var(--faint); font-size: .88rem; }
+.person-meta .outcome { font-style: italic; }
 
 /* ---------- plain lists ---------- */
 .list { margin: .9rem 0 0; padding-left: 1.2rem; }
@@ -323,6 +340,7 @@ footer {
   .topbar nav { gap: .6rem; }
   .topbar nav a { font-size: .8rem; }
   h2.section { font-size: 1.3rem; }
+  .news li { grid-template-columns: 1fr; gap: .1rem; }
   header.hero { grid-template-columns: 104px 1fr; gap: 1.1rem; align-items: start; }
   .hero-photo { width: 104px; height: 104px; }
   .photo-wrap { width: 104px; }
@@ -349,6 +367,7 @@ footer {
   <div class="topbar-inner">
     <a class="brand" href="#top"><img src="images/favicon.png" alt="">Ashwin Ram</a>
     <nav>
+      <a href="#news">News</a>
       <a href="#publications">Publications</a>
       <a href="#projects">Past Projects</a>
       <a href="#teaching">Teaching</a>
@@ -437,6 +456,18 @@ footer {
   </ul>
 </div>
 
+<!-- ==================== NEWS ==================== -->
+<h2 class="section" id="news">News</h2>
+
+<ul class="news">
+  <li><span class="when">Dec 2026</span><span><em>How Systems Treat Intent: A Faceted Taxonomy of Intent for Human-AI Co-Creation</em> accepted at <b>CHI 2027</b>.</span></li>
+  <li><span class="when">Sep 2026</span><span><a href="https://arxiv.org/abs/2605.30608"><em>Semantic Motion Anchors: Bridging Motion and Meaning in Co-Speech Gestures</em></a> accepted at <b>NeurIPS 2026</b>.</span></li>
+  <li><span class="when">2026</span><span>Joined the distinguished reviewer board of <b>ACM TOCHI</b>.</span></li>
+  <li><span class="when">2026</span><span>Three papers at <b>CHI 2026</b> and <b>HRI 2026</b>, on on-body interaction privacy, scene sonification for blind and low-vision users, and robots collaborating with visually impaired users.</span></li>
+  <li><span class="when">Aug 2025</span><span>Our work was featured in the <i>Saarbrücker Zeitung</i>: &ldquo;Wir arbeiten an einer physischen KI&rdquo;.</span></li>
+  <li><span class="when">2025</span><span><a href="https://doi.org/10.1145/3746059.3747705"><em>GestureCoach</em></a> presented at <b>UIST 2025</b>, where I also chaired the session <i>Creating with GenAI</i>.</span></li>
+</ul>
+
 <!-- ==================== PUBLICATIONS ==================== -->
 <h2 class="section" id="publications">Selected Publications</h2>
 
@@ -486,21 +517,6 @@ footer {
       <span class="award">🏅 Best Paper Honorable Mention (top 5%)</span></div>
     <div class="links">
       <a href="https://drive.google.com/file/d/17qNr4uqiXMIZmh_z2F6zbuX-UZbRIpOu/view?usp=drive_link">PDF</a>
-    </div>
-  </div>
-</article>
-
-<article class="pub">
-  <figure><img src="images/mindful-moments.jpg" alt="Mindful Moments visualization on smart glasses" loading="lazy"></figure>
-  <div>
-    <span class="title">Mindful Moments: Exploring On-the-go Mindfulness Practice on Smart-glasses</span>
-    <div class="authors">Felicia Tan, <span class="me">Ashwin Ram</span>, Chloe Haigh, and Shengdong Zhao</div>
-    <div class="venue"><span class="tag">DIS 2023</span>ACM Designing Interactive Systems Conference (DIS), 2023.
-      <span class="award">🏅 Best Paper Honorable Mention (top 5%)</span></div>
-    <div class="links">
-      <a href="https://drive.google.com/file/d/1nPwQtutT3w0w4O60K32HUOZjVKBCA2mB/view?usp=sharing">PDF</a>
-      <a href="https://www.youtube.com/watch?v=T6RIK5oJsUM">Demo</a>
-      <a href="https://www.youtube.com/watch?v=6alsUcoUcpI">Talk</a>
     </div>
   </div>
 </article>
@@ -601,46 +617,117 @@ footer {
 <!-- ==================== TEACHING & SUPERVISION ==================== -->
 <h2 class="section" id="teaching">Teaching &amp; Supervision</h2>
 
+<h3 class="group">Current Students</h3>
+<div class="people">
+  <div class="person">
+    <div class="person-head"><span class="person-name">Ulrike Kulzer</span><span class="person-dates">2025 – present</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">PhD, Saarland University</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Artin Saberpour</span><span class="person-dates">2025 – present</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">PhD, Saarland University</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Padis Rahbarsooreh</span><span class="person-dates">2026 – present</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">MSc, Saarland University</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Aeneas Leon Sommer</span><span class="person-dates">2025 – present</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Bachelor's thesis, Saarland University</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Cai Shaojun</span><span class="person-dates">2023 – present</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">PhD, National University of Singapore</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Zhou Chen</span><span class="person-dates">2022 – present</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">PhD, National University of Singapore</p>
+  </div>
+</div>
+
+<h3 class="group">Past Students</h3>
+<div class="people">
+  <div class="person">
+    <div class="person-head"><span class="person-name">Yao Song</span><span class="person-dates">2025 – 2026</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">MSc intern, University of Zurich</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Gu Yue</span><span class="person-dates">2023 – 2025</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">PhD, Tsinghua University. <span class="outcome">Now Assistant Professor at Wuhan University</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Youpeng Zhang</span><span class="person-dates">2024 – 2025</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">MSc, National University of Singapore. <span class="outcome">Now Research Assistant at City University of Hong Kong</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Felicia Tan</span><span class="person-dates">2022 – 2025</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Research Assistant, Yale-NUS College. <span class="outcome">Now PhD student at NYU</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Benjamin Tan</span><span class="person-dates">2023 – 2024</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">MSc intern, National University of Singapore. <span class="outcome">Now Software Engineer at KLASS</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Qingyang Xu</span><span class="person-dates">2023 – 2024</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Undergraduate intern, CUHK. <span class="outcome">Now Master's student at UChicago</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Youqi Wu</span><span class="person-dates">2023 – 2024</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Undergraduate intern, CityUHK. <span class="outcome">Now PhD student at CUHK</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Sneha Jaikumar</span><span class="person-dates">2023 – 2024</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Undergraduate intern, UNC Chapel Hill. <span class="outcome">Now Master's student at Columbia</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Han Xiao</span><span class="person-dates">2023 – 2024</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Undergraduate intern, Queen Mary University of London. <span class="outcome">Now Master's student at TU Eindhoven</span></p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Shardul Sapkota</span><span class="person-dates">2020 – 2021</span></div>
+    <p class="person-topic"><span class="placeholder">[Topic to be added]</span></p>
+    <p class="person-meta">Undergraduate, Yale-NUS College. <span class="outcome">Now PhD student at Stanford</span></p>
+  </div>
+</div>
+
 <h3 class="group">Teaching</h3>
-
-<h4 class="sub">Saarland University</h4>
-<ul class="list">
-  <li><b>Seminar: Generative AI for Interactive Systems</b>. <span class="meta">Instructor, Summer 2025 and 2026.</span></li>
-  <li><b>Research Seminar: Interacting with Generative AI</b>. <span class="meta">Instructor, Winter 2024.</span></li>
-  <li><b>Interactive Systems</b>. <span class="meta">Teaching Assistant, Summer 2024. Designed and delivered a lecture on a new module, "Generative AI in HCI".</span></li>
-</ul>
-
-<h4 class="sub">National University of Singapore</h4>
-<ul class="list">
-  <li><b>CS3240: Interaction Design</b>. <span class="meta">Head Teaching Assistant, Fall 2020 and 2021.</span></li>
-  <li><b>CS101E: Programming Methodology (Introduction to Python)</b>. <span class="meta">Tutor, Spring and Fall 2019.</span></li>
-</ul>
-
-<h3 class="group">Supervision</h3>
-
-<h4 class="sub">Graduate Students</h4>
-<ul class="list">
-  <li>Ulrike Kulzer, PhD, Saarland University <span class="meta">(2025 to present)</span></li>
-  <li>Artin Saberpour, PhD, Saarland University <span class="meta">(2025 to present)</span></li>
-  <li>Padis Rahbarsooreh, MS, Saarland University <span class="meta">(2026 to present)</span></li>
-  <li>Cai Shaojun, PhD, NUS <span class="meta">(2023 to present)</span></li>
-  <li>Zhou Chen, PhD, NUS <span class="meta">(2022 to present)</span></li>
-  <li>Yao Song, MS intern, University of Zurich <span class="meta">(2025 to 2026)</span></li>
-  <li>Gu Yue, PhD, Tsinghua University <span class="meta">(2023 to 2025)</span>. <span class="outcome">Now Assistant Professor at Wuhan University</span></li>
-  <li>Youpeng Zhang, MS, NUS <span class="meta">(2024 to 2025)</span>. <span class="outcome">Now Research Assistant at City University of Hong Kong</span></li>
-  <li>Benjamin Tan, MS intern, NUS <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Software Engineer at KLASS</span></li>
-</ul>
-
-<h4 class="sub">Undergraduate Students</h4>
-<ul class="list">
-  <li>Aeneas Leon Sommer, Bachelor's thesis, Saarland University <span class="meta">(2025 to present)</span></li>
-  <li>Felicia Tan, Research Assistant, Yale-NUS <span class="meta">(2022 to 2025)</span>. <span class="outcome">Now PhD student at NYU</span></li>
-  <li>Qingyang Xu, intern, CUHK <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Master's student at UChicago</span></li>
-  <li>Youqi Wu, intern, CityUHK <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now PhD student at CUHK</span></li>
-  <li>Sneha Jaikumar, intern, UNC <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Master's student at Columbia</span></li>
-  <li>Han Xiao, intern, Queen Mary University of London <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Master's student at TU Eindhoven</span></li>
-  <li>Shardul Sapkota, Yale-NUS <span class="meta">(2020 to 2021)</span>. <span class="outcome">Now PhD student at Stanford</span></li>
-</ul>
+<div class="people">
+  <div class="person">
+    <div class="person-head"><span class="person-name">Seminar: Generative AI for Interactive Systems</span><span class="person-dates">Summer 2025, Summer 2026</span></div>
+    <p class="person-topic">Instructor, Saarland University</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Research Seminar: Interacting with Generative AI</span><span class="person-dates">Winter 2024</span></div>
+    <p class="person-topic">Instructor, Saarland University</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">Interactive Systems</span><span class="person-dates">Summer 2024</span></div>
+    <p class="person-topic">Teaching Assistant, Saarland University. Designed and delivered a lecture on a new module, &ldquo;Generative AI in HCI&rdquo;</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">CS3240: Interaction Design</span><span class="person-dates">Fall 2020, Fall 2021</span></div>
+    <p class="person-topic">Head Teaching Assistant, National University of Singapore</p>
+  </div>
+  <div class="person">
+    <div class="person-head"><span class="person-name">CS101E: Programming Methodology (Python)</span><span class="person-dates">Spring &amp; Fall 2019</span></div>
+    <p class="person-topic">Tutor, National University of Singapore</p>
+  </div>
+</div>
 
 <!-- ==================== ABOUT ME ==================== -->
 <h2 class="section" id="about-me">Other Things About Me</h2>
