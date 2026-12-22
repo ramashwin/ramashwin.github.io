@@ -250,6 +250,17 @@ details.more summary { cursor: pointer; color: var(--link); font-weight: 700; }
 details.more summary:hover { color: var(--link-hover); }
 details.more p { margin: .5rem 0 0; color: var(--muted); }
 
+/* ---------- group headings inside a section ---------- */
+h3.group {
+  margin: 2.2rem 0 .2rem; font-size: .95rem; font-weight: 900;
+  text-transform: uppercase; letter-spacing: .08em; color: var(--accent);
+  scroll-margin-top: 4.5rem;
+}
+h4.sub { margin: 1rem 0 0; font-size: 1rem; font-weight: 700; }
+h4.sub + .list { margin-top: .35rem; }
+.list .meta { color: var(--muted); }
+.list .outcome { color: var(--faint); font-style: italic; }
+
 /* ---------- plain lists ---------- */
 .list { margin: .9rem 0 0; padding-left: 1.2rem; }
 .list li { margin-bottom: .45rem; }
@@ -328,7 +339,7 @@ footer {
     <nav>
       <a href="#publications">Publications</a>
       <a href="#projects">Past Projects</a>
-      <a href="#blog">Blog</a>
+      <a href="#teaching">Teaching</a>
       <a href="#about-me">About Me</a>
       <button class="theme-toggle" type="button" id="theme-toggle"
               aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
@@ -556,14 +567,48 @@ footer {
   </div>
 </article>
 
-<!-- ==================== BLOG ==================== -->
-<h2 class="section" id="blog">Blog</h2>
+<!-- ==================== TEACHING & SUPERVISION ==================== -->
+<h2 class="section" id="teaching">Teaching &amp; Supervision</h2>
 
+<h3 class="group">Teaching</h3>
+
+<h4 class="sub">Saarland University</h4>
 <ul class="list">
-  <li><a href="https://sites.google.com/view/ashwin-ram/blog/grad2">Applying to Grad School, Part II</a>:
-    complete the journey that you began. <span class="date">2 Jul 2018</span></li>
-  <li><a href="https://sites.google.com/view/ashwin-ram/blog/grad1">Applying to Grad School, Part I</a>:
-    embark on a journey to understand the process of applying to graduate school. <span class="date">15 Jun 2018</span></li>
+  <li><b>Seminar: Generative AI for Interactive Systems</b>. <span class="meta">Instructor, Summer 2025 and 2026.</span></li>
+  <li><b>Research Seminar: Interacting with Generative AI</b>. <span class="meta">Instructor, Winter 2024.</span></li>
+  <li><b>Interactive Systems</b>. <span class="meta">Teaching Assistant, Summer 2024. Designed and delivered a lecture on a new module, "Generative AI in HCI".</span></li>
+</ul>
+
+<h4 class="sub">National University of Singapore</h4>
+<ul class="list">
+  <li><b>CS3240: Interaction Design</b>. <span class="meta">Head Teaching Assistant, Fall 2020 and 2021.</span></li>
+  <li><b>CS101E: Programming Methodology (Introduction to Python)</b>. <span class="meta">Tutor, Spring and Fall 2019.</span></li>
+</ul>
+
+<h3 class="group">Supervision</h3>
+
+<h4 class="sub">Graduate Students</h4>
+<ul class="list">
+  <li>Ulrike Kulzer, PhD, Saarland University <span class="meta">(2025 to present)</span></li>
+  <li>Artin Saberpour, PhD, Saarland University <span class="meta">(2025 to present)</span></li>
+  <li>Padis Rahbarsooreh, MS, Saarland University <span class="meta">(2026 to present)</span></li>
+  <li>Cai Shaojun, PhD, NUS <span class="meta">(2023 to present)</span></li>
+  <li>Zhou Chen, PhD, NUS <span class="meta">(2022 to present)</span></li>
+  <li>Yao Song, MS intern, University of Zurich <span class="meta">(2025 to 2026)</span></li>
+  <li>Gu Yue, PhD, Tsinghua University <span class="meta">(2023 to 2025)</span>. <span class="outcome">Now Assistant Professor at Wuhan University</span></li>
+  <li>Youpeng Zhang, MS, NUS <span class="meta">(2024 to 2025)</span>. <span class="outcome">Now Research Assistant at City University of Hong Kong</span></li>
+  <li>Benjamin Tan, MS intern, NUS <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Software Engineer at KLASS</span></li>
+</ul>
+
+<h4 class="sub">Undergraduate Students</h4>
+<ul class="list">
+  <li>Aeneas Leon Sommer, Bachelor's thesis, Saarland University <span class="meta">(2025 to present)</span></li>
+  <li>Felicia Tan, Research Assistant, Yale-NUS <span class="meta">(2022 to 2025)</span>. <span class="outcome">Now PhD student at NYU</span></li>
+  <li>Qingyang Xu, intern, CUHK <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Master's student at UChicago</span></li>
+  <li>Youqi Wu, intern, CityUHK <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now PhD student at CUHK</span></li>
+  <li>Sneha Jaikumar, intern, UNC <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Master's student at Columbia</span></li>
+  <li>Han Xiao, intern, Queen Mary University of London <span class="meta">(2023 to 2024)</span>. <span class="outcome">Now Master's student at TU Eindhoven</span></li>
+  <li>Shardul Sapkota, Yale-NUS <span class="meta">(2020 to 2021)</span>. <span class="outcome">Now PhD student at Stanford</span></li>
 </ul>
 
 <!-- ==================== ABOUT ME ==================== -->
