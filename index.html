@@ -397,7 +397,7 @@ footer {
     <h1>Ashwin Ram</h1>
     <p class="role"><strong>Postdoctoral Researcher</strong>, HCI Lab, Saarland University</p>
     <ul class="contact">
-      <li>ram [at] cs.uni-saarland.de</li>
+      <li><a id="email-link" href="#" data-user="ram" data-domain="cs.uni-saarland.de">Email</a></li>
       <li><a href="https://drive.google.com/file/d/1R7cKBQ0xnw_mCwnsUWKtc9kFIVac1eh5/view?usp=sharing">CV</a></li>
       <li><a href="https://scholar.google.com.sg/citations?user=Cx6c7RQAAAAJ&amp;hl=en">Google Scholar</a></li>
     </ul>
@@ -651,6 +651,13 @@ footer {
 </div>
 
 <script>
+/* build the mailto link here, so the address is not in the HTML for spam bots */
+(function () {
+  var a = document.getElementById('email-link');
+  var addr = a.dataset.user + '@' + a.dataset.domain;
+  a.href = 'mailto:' + addr;
+  a.title = addr;
+})();
 document.getElementById('theme-toggle').addEventListener('click', function () {
   var root = document.documentElement;
   var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
