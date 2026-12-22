@@ -138,6 +138,23 @@ header.hero {
 .bio p { margin: 0 0 1rem; }
 .bio p:last-child { margin-bottom: 0; }
 
+/* ---------- research interests box (tinted, purple left rule) ---------- */
+.callout {
+  margin: 1.75rem 0 0; padding: 1.1rem 1.4rem;
+  background: var(--surface); border-radius: 10px;
+  border-left: 4px solid var(--link);
+  scroll-margin-top: 4.5rem;
+}
+.callout h2 {
+  margin: 0 0 .6rem; font-size: .78rem; text-transform: uppercase;
+  letter-spacing: .1em; color: var(--accent); font-weight: 900;
+}
+.callout ul { margin: 0; padding-left: 1.15rem; }
+.callout li { margin-bottom: .4rem; }
+.callout li:last-child { margin-bottom: 0; }
+.callout li::marker { color: var(--link); }
+.callout b { font-weight: 900; }
+
 /* ---------- research vision: speech bubble under the photo ----------
    It opens downward (over the start of the bio), never sideways, so the
    name and links beside the photo stay visible. */
@@ -375,6 +392,20 @@ footer {
   Prof. <a href="https://ahlab.org/people/suranga-nanayakkara/">Suranga Nanayakkara</a>. Before
   specializing in HCI, I studied Electronics &amp; Communication Engineering at
   <a href="https://www.nitt.edu/">NIT Trichy</a> in Tamil Nadu, India.</p>
+</div>
+
+<div class="callout" id="research">
+  <h2>Research Interests</h2>
+  <ul>
+    <li><b>Proactive, intent-aligned AI:</b> intelligent interfaces that time and shape AI support
+    around users' attention and intent, so help arrives without overwhelming or disrupting them</li>
+    <li><b>Wearable and smart-glasses interaction:</b> on-the-go experiences on optical head-mounted
+    displays, from video learning to mindfulness practice during everyday activities</li>
+    <li><b>LLM-driven skill coaching:</b> AI systems that help people rehearse and improve
+    communication skills, such as co-speech gestures in public speaking</li>
+    <li><b>Assistive robotics:</b> human-robot systems that support people in the real world,
+    such as quadruped robots guiding visually impaired people</li>
+  </ul>
 </div>
 
 <!-- ==================== PUBLICATIONS ==================== -->
