@@ -163,16 +163,25 @@ header.hero {
 .photo-wrap:focus-visible { outline: none; }
 .photo-wrap:focus-visible .hero-photo { box-shadow: 0 0 0 4px var(--bg), 0 0 0 7px var(--link-hover); }
 
+/* chat bubble with "..." at the photo's top-right: it is something I am saying */
 .photo-hint {
-  position: absolute; right: 8px; bottom: 8px;
-  width: 38px; height: 38px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.15rem; background: var(--card);
-  box-shadow: 0 0 0 2px var(--link), 0 2px 6px rgba(0,0,0,.18);
+  position: absolute; right: -10px; top: 4px;
+  width: 52px; height: 44px; display: block;
+  filter: drop-shadow(0 2px 4px rgba(40, 20, 100, .25));
   transition: transform .2s ease;
+  transform-origin: 10% 95%;
 }
+.photo-hint svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.photo-hint .bubble { fill: var(--link); stroke: var(--bg); stroke-width: 2.5; stroke-linejoin: round; }
+.photo-hint .dot { fill: #fff; }
 .photo-wrap:hover .photo-hint,
-.photo-wrap:focus-within .photo-hint { transform: scale(1.12) rotate(-8deg); }
+.photo-wrap:focus-within .photo-hint { transform: scale(1.08); }
+/* typing dots bounce while the bubble is open */
+.photo-wrap:hover .photo-hint .dot,
+.photo-wrap:focus-within .photo-hint .dot { animation: typing 1s ease-in-out infinite; }
+.photo-hint .d2 { animation-delay: .15s !important; }
+.photo-hint .d3 { animation-delay: .3s !important; }
+@keyframes typing { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-3px); } }
 
 .vision-pop {
   position: absolute; top: calc(100% + 16px); left: 0; z-index: 20;
@@ -205,6 +214,7 @@ header.hero {
 :root[data-theme="dark"] .vision-pop::before { border-bottom-color: #5b34c9; }
 @media (prefers-reduced-motion: reduce) {
   .vision-pop, .photo-hint { transition: none; }
+  .photo-hint .dot { animation: none !important; }
 }
 
 /* ---------- section headings ---------- */
@@ -289,7 +299,7 @@ footer {
   .vision-pop { top: calc(100% - 1rem); }
   .hero-photo { width: 140px; height: 140px; }
   .photo-wrap { width: 140px; }
-  .photo-hint { width: 32px; height: 32px; font-size: 1rem; right: 4px; bottom: 4px; }
+  .photo-hint { width: 42px; height: 36px; right: -8px; top: 2px; }
   .vision-pop { transform-origin: 70px 0; }
   .vision-pop::before { left: 61px; }
   .hero h1 { font-size: 2rem; }
@@ -314,7 +324,7 @@ footer {
   header.hero { grid-template-columns: 104px 1fr; gap: 1.1rem; align-items: start; }
   .hero-photo { width: 104px; height: 104px; }
   .photo-wrap { width: 104px; }
-  .photo-hint { width: 28px; height: 28px; font-size: .85rem; right: 0; bottom: 0; }
+  .photo-hint { width: 34px; height: 29px; right: -8px; top: 0; }
   .vision-pop { transform-origin: 52px 0; }
   .vision-pop::before { left: 43px; }
   .hero h1 { font-size: 1.65rem; }
@@ -367,7 +377,14 @@ footer {
   <div class="photo-wrap" tabindex="0" aria-describedby="vision">
     <span class="photo-inner">
       <img class="hero-photo" src="images/profile.jpg" alt="Ashwin Ram">
-      <span class="photo-hint" aria-hidden="true">💡</span>
+      <span class="photo-hint" aria-hidden="true">
+        <svg viewBox="0 0 48 40">
+          <path class="bubble" d="M10 2h28a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8H18l-9 7 1.5-7H10a8 8 0 0 1-8-8V10a8 8 0 0 1 8-8z"/>
+          <circle class="dot d1" cx="15" cy="17" r="3"/>
+          <circle class="dot d2" cx="24" cy="17" r="3"/>
+          <circle class="dot d3" cx="33" cy="17" r="3"/>
+        </svg>
+      </span>
     </span>
     <div class="vision-pop" id="vision" role="tooltip">
       <span class="label">Research Vision</span>
