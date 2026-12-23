@@ -34,6 +34,7 @@
   --bg:        #f9f9f9;
   --surface:   #f1ecfc;
   --card:      #ffffff;
+  --panel:     #f2f2f4;
   --text:      #1c1c1c;
   --muted:     #575757;
   --faint:     #7a7a7a;
@@ -48,6 +49,7 @@
   --bg:        #141218;
   --surface:   #1f1a2b;
   --card:      #1b1922;
+  --panel:     #1c1a22;
   --text:      #ebe8f2;
   --muted:     #b0aabb;
   --faint:     #8a8495;
@@ -138,22 +140,20 @@ header.hero {
 .bio p { margin: 0 0 1rem; }
 .bio p:last-child { margin-bottom: 0; }
 
-/* ---------- research interests box (tinted, purple left rule) ---------- */
+/* ---------- research interests box (neutral panel, as on rutadesai.github.io) ---------- */
 .callout {
-  margin: 1.75rem 0 0; padding: 1.1rem 1.4rem;
-  background: var(--surface); border-radius: 10px;
-  border-left: 4px solid var(--link);
+  margin: 1.5rem 0 0; padding: 1.1rem 1.35rem;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
   scroll-margin-top: 4.5rem;
 }
 .callout h2 {
   margin: 0 0 .6rem; font-size: .78rem; text-transform: uppercase;
-  letter-spacing: .1em; color: var(--accent); font-weight: 900;
+  letter-spacing: .09em; color: var(--faint); font-weight: 700;
 }
 .callout ul { margin: 0; padding-left: 1.15rem; }
-.callout li { margin-bottom: .4rem; }
+.callout li { margin-bottom: .35rem; }
 .callout li:last-child { margin-bottom: 0; }
-.callout li::marker { color: var(--link); }
-.callout b { font-weight: 900; }
+.callout b { font-weight: 700; }
 
 /* ---------- research vision: speech bubble under the photo ----------
    It opens downward (over the start of the bio), never sideways, so the
@@ -406,7 +406,7 @@ footer {
     </span>
     <div class="vision-pop" id="vision" role="tooltip">
       <span class="label">Research Vision</span>
-      <p>In a world racing towards making AI more intelligent, I seek to make it more aligned with our attention and intent.</p>
+      <p>Getting the answer right is only half the picture. I want AI to understand the limits and needs of the person behind the question.</p>
     </div>
   </div>
   <div>
@@ -445,12 +445,9 @@ footer {
   <h2>Research Interests</h2>
   <ul>
     <li><b>Intent-aware AI systems:</b> representing, communicating, and negotiating user intent in
-    interactive AI systems, including techniques for specifying, refining, and maintaining evolving goals</li>
-    <li><b>Implicit intent inference:</b> inferring unexpressed intentions from speech, gestures,
-    behaviour, and situational context through multimodal and pragmatic reasoning</li>
-    <li><b>Situated and embodied AI assistance:</b> integrating intelligent assistance into ongoing
-    real-world activities through wearable and augmented reality interfaces, context-aware systems,
-    and embodied AI</li>
+    interactive AI systems.</li>
+    <li><b>Implicit intent inference:</b> inferring unexpressed intentions from users' gestures, actions, and situational context through multimodal reasoning.</li>
+    <li><b>Situated and embodied AI assistance:</b> visual and haptic feedback techniques for intelligent in-situ assistance using wearable AR or haptic interfaces.</li>
   </ul>
 </div>
 
